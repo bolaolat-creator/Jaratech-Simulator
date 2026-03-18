@@ -3,157 +3,144 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JARATECH Quest Prototype</title>
+  <title>J-Tech Simulator</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #0f172a, #111827, #1e293b);
+      background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
     }
     .glass {
       background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .pulse-win {
-      animation: pulseWin 0.6s ease;
-    }
-    @keyframes pulseWin {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-      100% { transform: scale(1); }
+    .hidden-view {
+      display: none;
     }
   </style>
 </head>
 <body class="min-h-screen text-white">
   <div class="max-w-7xl mx-auto p-4 md:p-8">
-    <header class="mb-6">
-      <div class="glass rounded-3xl p-6 shadow-2xl">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div>
-            <h1 class="text-3xl md:text-5xl font-black tracking-wide">JARATECH QUEST</h1>
-            <p class="text-slate-200 mt-2 text-sm md:text-base">A gamified school web app prototype with action-triggered questions.</p>
-          </div>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
-            <div class="glass rounded-2xl px-4 py-3">
-              <p class="text-xs text-slate-300">Player</p>
-              <p id="playerNameDisplay" class="font-bold text-lg">Guest</p>
-            </div>
-            <div class="glass rounded-2xl px-4 py-3">
-              <p class="text-xs text-slate-300">XP</p>
-              <p id="xpDisplay" class="font-bold text-lg">0</p>
-            </div>
-            <div class="glass rounded-2xl px-4 py-3">
-              <p class="text-xs text-slate-300">Level</p>
-              <p id="levelDisplay" class="font-bold text-lg">1</p>
-            </div>
-            <div class="glass rounded-2xl px-4 py-3">
-              <p class="text-xs text-slate-300">Lives</p>
-              <p id="livesDisplay" class="font-bold text-lg">3</p>
-            </div>
-          </div>
+    <header class="mb-6 glass rounded-3xl p-6 shadow-2xl">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h1 class="text-3xl md:text-5xl font-black tracking-wide">JARATECH QUEST</h1>
+          <p class="text-slate-200 mt-2">Full school gamified web app prototype with student login, admin controls, missions, and leaderboard.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="showView('loginView')" class="px-4 py-3 rounded-2xl bg-cyan-500 text-white font-bold">Login</button>
+          <button onclick="showView('gameView')" class="px-4 py-3 rounded-2xl bg-white/10 font-bold">Game</button>
+          <button onclick="showView('leaderboardView')" class="px-4 py-3 rounded-2xl bg-white/10 font-bold">Leaderboard</button>
+          <button onclick="showView('adminView')" class="px-4 py-3 rounded-2xl bg-white/10 font-bold">Admin</button>
         </div>
       </div>
     </header>
 
-    <section class="grid lg:grid-cols-3 gap-6">
-      <div class="lg:col-span-2 space-y-6">
-        <div class="glass rounded-3xl p-6 shadow-xl">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-5">
-            <div>
-              <h2 class="text-2xl font-bold">Mission Arena</h2>
-              <p class="text-slate-300 text-sm">Take actions. Trigger questions. Earn rewards.</p>
-            </div>
-            <div class="w-full md:w-72">
-              <label class="text-sm text-slate-300 block mb-1">Player Name</label>
-              <input id="playerNameInput" type="text" placeholder="Enter your name" class="w-full rounded-xl px-4 py-3 text-black font-medium" />
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
-            <button class="action-btn glass rounded-2xl p-5 text-left hover:scale-105 transition" data-action="open_server_room">
-              <p class="text-xl font-bold">Open Server Room</p>
-              <p class="text-sm text-slate-300 mt-2">Trigger a hardware question.</p>
-            </button>
-
-            <button class="action-btn glass rounded-2xl p-5 text-left hover:scale-105 transition" data-action="collect_memory_chip">
-              <p class="text-xl font-bold">Collect Memory Chip</p>
-              <p class="text-sm text-slate-300 mt-2">Trigger a memory question.</p>
-            </button>
-
-            <button class="action-btn glass rounded-2xl p-5 text-left hover:scale-105 transition" data-action="enter_ai_lab">
-              <p class="text-xl font-bold">Enter AI Lab</p>
-              <p class="text-sm text-slate-300 mt-2">Trigger a logic question.</p>
-            </button>
-
-            <button class="action-btn glass rounded-2xl p-5 text-left hover:scale-105 transition" data-action="unlock_code_box">
-              <p class="text-xl font-bold">Unlock Code Box</p>
-              <p class="text-sm text-slate-300 mt-2">Trigger a coding question.</p>
-            </button>
-
-            <button class="action-btn glass rounded-2xl p-5 text-left hover:scale-105 transition" data-action="activate_network_node">
-              <p class="text-xl font-bold">Activate Network Node</p>
-              <p class="text-sm text-slate-300 mt-2">Trigger a networking question.</p>
-            </button>
-
-            <button class="action-btn glass rounded-2xl p-5 text-left hover:scale-105 transition" data-action="reach_final_gate">
-              <p class="text-xl font-bold">Reach Final Gate</p>
-              <p class="text-sm text-slate-300 mt-2">Trigger a boss question.</p>
-            </button>
+    <section id="loginView" class="view glass rounded-3xl p-6 shadow-xl">
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <h2 class="text-2xl font-bold mb-3">Student Login</h2>
+          <p class="text-slate-300 mb-5">Create a player profile to start your mission.</p>
+          <div class="space-y-4">
+            <input id="studentName" type="text" placeholder="Student name" class="w-full rounded-xl px-4 py-3 text-black" />
+            <input id="studentClass" type="text" placeholder="Class. Example: JSS2" class="w-full rounded-xl px-4 py-3 text-black" />
+            <button onclick="registerPlayer()" class="w-full px-4 py-3 rounded-2xl bg-cyan-500 font-bold">Start Quest</button>
           </div>
         </div>
-
-        <div class="glass rounded-3xl p-6 shadow-xl">
-          <div class="flex items-center justify-between gap-4 mb-4">
-            <h3 class="text-2xl font-bold">Progress</h3>
-            <span id="missionStatus" class="text-sm text-slate-300">Complete actions to level up</span>
-          </div>
-          <div class="w-full bg-slate-800 rounded-full h-5 overflow-hidden">
-            <div id="progressBar" class="bg-cyan-400 h-5 rounded-full transition-all duration-500" style="width: 0%"></div>
-          </div>
-          <div class="mt-3 text-sm text-slate-300">
-            <span id="progressText">0 / 100 XP to next level</span>
-          </div>
-        </div>
-
-        <div class="glass rounded-3xl p-6 shadow-xl">
-          <h3 class="text-2xl font-bold mb-4">Badges</h3>
-          <div id="badgesContainer" class="flex flex-wrap gap-3">
-            <span class="px-4 py-2 rounded-full bg-slate-700 text-slate-300">No badges yet</span>
+        <div class="glass rounded-3xl p-6">
+          <h3 class="text-xl font-bold mb-3">How the game works</h3>
+          <div class="space-y-3 text-slate-200 text-sm">
+            <p>1. Student logs in with name and class.</p>
+            <p>2. Student performs actions in the mission arena.</p>
+            <p>3. Actions trigger questions.</p>
+            <p>4. Correct answers earn XP, badges, and level progress.</p>
+            <p>5. Admin adds new questions and trigger actions.</p>
           </div>
         </div>
       </div>
+    </section>
 
-      <aside class="space-y-6">
-        <div class="glass rounded-3xl p-6 shadow-xl">
-          <h3 class="text-2xl font-bold mb-4">Leaderboard</h3>
-          <div id="leaderboard" class="space-y-3 text-sm">
-            <div class="flex justify-between bg-white/5 rounded-xl px-4 py-3"><span>Ada</span><span>120 XP</span></div>
-            <div class="flex justify-between bg-white/5 rounded-xl px-4 py-3"><span>Tobi</span><span>100 XP</span></div>
-            <div class="flex justify-between bg-white/5 rounded-xl px-4 py-3"><span>Zainab</span><span>90 XP</span></div>
+    <section id="gameView" class="view hidden-view space-y-6">
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-6">
+          <div class="glass rounded-3xl p-6 shadow-xl">
+            <div class="flex flex-wrap gap-4 justify-between items-center mb-5">
+              <div>
+                <h2 class="text-2xl font-bold">Mission Arena</h2>
+                <p id="welcomeText" class="text-slate-300 text-sm">Welcome, Guest.</p>
+              </div>
+              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center w-full md:w-auto">
+                <div class="glass rounded-2xl px-4 py-3"><p class="text-xs text-slate-300">XP</p><p id="xpDisplay" class="font-bold text-lg">0</p></div>
+                <div class="glass rounded-2xl px-4 py-3"><p class="text-xs text-slate-300">Level</p><p id="levelDisplay" class="font-bold text-lg">1</p></div>
+                <div class="glass rounded-2xl px-4 py-3"><p class="text-xs text-slate-300">Lives</p><p id="livesDisplay" class="font-bold text-lg">3</p></div>
+                <div class="glass rounded-2xl px-4 py-3"><p class="text-xs text-slate-300">Class</p><p id="classDisplay" class="font-bold text-lg">-</p></div>
+              </div>
+            </div>
+
+            <div id="actionGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+          </div>
+
+          <div class="glass rounded-3xl p-6 shadow-xl">
+            <h3 class="text-2xl font-bold mb-4">Progress</h3>
+            <div class="w-full bg-slate-800 rounded-full h-5 overflow-hidden">
+              <div id="progressBar" class="bg-cyan-400 h-5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p id="progressText" class="mt-3 text-sm text-slate-300">0 / 100 XP to next level</p>
+          </div>
+
+          <div class="glass rounded-3xl p-6 shadow-xl">
+            <h3 class="text-2xl font-bold mb-4">Badges</h3>
+            <div id="badgesContainer" class="flex flex-wrap gap-3"></div>
           </div>
         </div>
 
-        <div class="glass rounded-3xl p-6 shadow-xl">
-          <h3 class="text-2xl font-bold mb-4">Game Feed</h3>
-          <div id="gameFeed" class="space-y-3 text-sm max-h-80 overflow-auto pr-2">
-            <div class="bg-white/5 rounded-xl px-4 py-3 text-slate-300">Welcome to JARATECH Quest.</div>
+        <aside class="space-y-6">
+          <div class="glass rounded-3xl p-6 shadow-xl">
+            <h3 class="text-2xl font-bold mb-4">Game Feed</h3>
+            <div id="gameFeed" class="space-y-3 text-sm max-h-96 overflow-auto pr-2"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="leaderboardView" class="view hidden-view glass rounded-3xl p-6 shadow-xl">
+      <h2 class="text-2xl font-bold mb-4">Leaderboard</h2>
+      <div id="leaderboard" class="space-y-3"></div>
+    </section>
+
+    <section id="adminView" class="view hidden-view glass rounded-3xl p-6 shadow-xl">
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div>
+          <h2 class="text-2xl font-bold mb-4">Admin Question Manager</h2>
+          <div class="space-y-4">
+            <input id="adminAction" type="text" placeholder="Trigger action key. Example: inspect_robot" class="w-full rounded-xl px-4 py-3 text-black" />
+            <input id="adminTitle" type="text" placeholder="Question title" class="w-full rounded-xl px-4 py-3 text-black" />
+            <input id="adminQuestion" type="text" placeholder="Question text" class="w-full rounded-xl px-4 py-3 text-black" />
+            <input id="adminOptions" type="text" placeholder="Options separated by comma" class="w-full rounded-xl px-4 py-3 text-black" />
+            <input id="adminAnswer" type="text" placeholder="Correct answer" class="w-full rounded-xl px-4 py-3 text-black" />
+            <input id="adminPoints" type="number" placeholder="Points" class="w-full rounded-xl px-4 py-3 text-black" />
+            <input id="adminBadge" type="text" placeholder="Badge reward" class="w-full rounded-xl px-4 py-3 text-black" />
+            <button onclick="addQuestion()" class="w-full px-4 py-3 rounded-2xl bg-cyan-500 font-bold">Add Question Trigger</button>
           </div>
         </div>
-      </aside>
+        <div>
+          <h3 class="text-xl font-bold mb-4">Current Trigger Actions</h3>
+          <div id="adminQuestionList" class="space-y-3 text-sm"></div>
+        </div>
+      </div>
     </section>
   </div>
 
   <div id="questionModal" class="fixed inset-0 hidden items-center justify-center bg-black/70 p-4">
-    <div class="glass rounded-3xl w-full max-w-2xl p-6 shadow-2xl pulse-win">
+    <div class="glass rounded-3xl w-full max-w-2xl p-6 shadow-2xl">
       <div class="flex items-start justify-between gap-4 mb-4">
         <div>
           <p class="text-sm text-cyan-300 font-semibold">Action Triggered Question</p>
-          <h2 id="questionTitle" class="text-2xl font-bold mt-1">Question</h2>
+          <h2 id="questionTitle" class="text-2xl font-bold mt-1"></h2>
         </div>
-        <button id="closeModal" class="text-white text-2xl leading-none">×</button>
+        <button onclick="closeQuestionModal()" class="text-white text-2xl leading-none">×</button>
       </div>
-
       <p id="questionText" class="text-lg mb-5"></p>
       <div id="questionOptions" class="grid gap-3"></div>
       <div id="resultBox" class="hidden mt-5 rounded-2xl p-4 text-sm"></div>
@@ -165,12 +152,7 @@
       open_server_room: {
         title: 'Server Room Challenge',
         text: 'What does CPU stand for?',
-        options: [
-          'Central Processing Unit',
-          'Computer Power Utility',
-          'Central Program Upload',
-          'Control Process Unit'
-        ],
+        options: ['Central Processing Unit', 'Computer Power Utility', 'Central Program Upload', 'Control Process Unit'],
         answer: 'Central Processing Unit',
         points: 20,
         badge: 'Hardware Hero'
@@ -178,12 +160,7 @@
       collect_memory_chip: {
         title: 'Memory Chip Challenge',
         text: 'What does RAM stand for?',
-        options: [
-          'Read Access Memory',
-          'Random Access Memory',
-          'Rapid Action Monitor',
-          'Run All Memory'
-        ],
+        options: ['Read Access Memory', 'Random Access Memory', 'Rapid Action Monitor', 'Run All Memory'],
         answer: 'Random Access Memory',
         points: 15,
         badge: 'Memory Master'
@@ -191,12 +168,7 @@
       enter_ai_lab: {
         title: 'AI Lab Logic Test',
         text: 'Which of these is an example of artificial intelligence?',
-        options: [
-          'A calculator doing addition',
-          'A system that recognises faces in photos',
-          'A flashlight',
-          'A paper notebook'
-        ],
+        options: ['A calculator doing addition', 'A system that recognises faces in photos', 'A flashlight', 'A paper notebook'],
         answer: 'A system that recognises faces in photos',
         points: 20,
         badge: 'AI Explorer'
@@ -220,168 +192,197 @@
       reach_final_gate: {
         title: 'Final Gate Boss Round',
         text: 'What is the main function of an operating system?',
-        options: [
-          'To decorate the computer',
-          'To manage hardware and software resources',
-          'To print documents only',
-          'To create internet cables'
-        ],
+        options: ['To decorate the computer', 'To manage hardware and software resources', 'To print documents only', 'To create internet cables'],
         answer: 'To manage hardware and software resources',
         points: 30,
         badge: 'JARATECH Champion'
       }
     };
 
-    let state = {
-      playerName: 'Guest',
+    const players = [];
+    let currentPlayer = {
+      name: 'Guest',
+      className: '-',
       xp: 0,
       level: 1,
       lives: 3,
       badges: [],
-      answeredActions: new Set()
+      answeredActions: []
     };
+    let currentActionKey = null;
 
-    const playerNameInput = document.getElementById('playerNameInput');
-    const playerNameDisplay = document.getElementById('playerNameDisplay');
-    const xpDisplay = document.getElementById('xpDisplay');
-    const levelDisplay = document.getElementById('levelDisplay');
-    const livesDisplay = document.getElementById('livesDisplay');
-    const progressBar = document.getElementById('progressBar');
-    const progressText = document.getElementById('progressText');
-    const missionStatus = document.getElementById('missionStatus');
-    const badgesContainer = document.getElementById('badgesContainer');
-    const gameFeed = document.getElementById('gameFeed');
-    const leaderboard = document.getElementById('leaderboard');
-    const questionModal = document.getElementById('questionModal');
-    const questionTitle = document.getElementById('questionTitle');
-    const questionText = document.getElementById('questionText');
-    const questionOptions = document.getElementById('questionOptions');
-    const resultBox = document.getElementById('resultBox');
-    const closeModal = document.getElementById('closeModal');
+    function showView(viewId) {
+      document.querySelectorAll('.view').forEach(view => view.classList.add('hidden-view'));
+      document.getElementById(viewId).classList.remove('hidden-view');
+      renderAdminList();
+      renderLeaderboard();
+      renderActions();
+      updateGameUI();
+    }
 
-    function updateUI() {
-      playerNameDisplay.textContent = state.playerName;
-      xpDisplay.textContent = state.xp;
-      levelDisplay.textContent = state.level;
-      livesDisplay.textContent = state.lives;
-
-      const xpForLevel = state.xp % 100;
-      progressBar.style.width = `${xpForLevel}%`;
-      progressText.textContent = `${xpForLevel} / 100 XP to next level`;
-      missionStatus.textContent = `${state.answeredActions.size} of ${Object.keys(questions).length} mission actions completed`;
-
-      if (state.badges.length === 0) {
-        badgesContainer.innerHTML = '<span class="px-4 py-2 rounded-full bg-slate-700 text-slate-300">No badges yet</span>';
-      } else {
-        badgesContainer.innerHTML = state.badges.map(badge => `<span class="px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-300 text-cyan-200">${badge}</span>`).join('');
+    function registerPlayer() {
+      const name = document.getElementById('studentName').value.trim();
+      const className = document.getElementById('studentClass').value.trim();
+      if (!name || !className) {
+        alert('Enter student name and class.');
+        return;
       }
+      currentPlayer = {
+        name,
+        className,
+        xp: 0,
+        level: 1,
+        lives: 3,
+        badges: [],
+        answeredActions: []
+      };
+      savePlayer();
+      addFeed(`${name} from ${className} started a new quest.`);
+      showView('gameView');
+    }
 
-      const board = [
-        { name: 'Ada', xp: 120 },
-        { name: 'Tobi', xp: 100 },
-        { name: 'Zainab', xp: 90 },
-        { name: state.playerName, xp: state.xp }
-      ].sort((a, b) => b.xp - a.xp).slice(0, 5);
+    function savePlayer() {
+      const index = players.findIndex(p => p.name === currentPlayer.name && p.className === currentPlayer.className);
+      if (index >= 0) {
+        players[index] = JSON.parse(JSON.stringify(currentPlayer));
+      } else {
+        players.push(JSON.parse(JSON.stringify(currentPlayer)));
+      }
+      renderLeaderboard();
+    }
 
-      leaderboard.innerHTML = board.map((entry, index) => `
-        <div class="flex justify-between bg-white/5 rounded-xl px-4 py-3 ${entry.name === state.playerName ? 'border border-cyan-300' : ''}">
-          <span>${index + 1}. ${entry.name}</span>
-          <span>${entry.xp} XP</span>
-        </div>
+    function renderActions() {
+      const actionGrid = document.getElementById('actionGrid');
+      actionGrid.innerHTML = Object.keys(questions).map(key => `
+        <button onclick="openQuestion('${key}')" class="glass rounded-2xl p-5 text-left hover:scale-105 transition">
+          <p class="text-xl font-bold">${formatActionKey(key)}</p>
+          <p class="text-sm text-slate-300 mt-2">Trigger challenge question</p>
+        </button>
       `).join('');
     }
 
+    function formatActionKey(key) {
+      return key.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+    }
+
+    function openQuestion(actionKey) {
+      if (currentPlayer.lives <= 0) {
+        addFeed(`${currentPlayer.name} has no lives left.`);
+        return;
+      }
+      currentActionKey = actionKey;
+      const q = questions[actionKey];
+      document.getElementById('questionTitle').textContent = q.title;
+      document.getElementById('questionText').textContent = q.text;
+      document.getElementById('questionOptions').innerHTML = q.options.map(option => `
+        <button onclick="handleAnswer('${option.replace(/'/g, "\\'")}')" class="w-full text-left rounded-2xl px-4 py-4 bg-white/10 hover:bg-white/20 transition">${option}</button>
+      `).join('');
+      const resultBox = document.getElementById('resultBox');
+      resultBox.className = 'hidden mt-5 rounded-2xl p-4 text-sm';
+      resultBox.textContent = '';
+      document.getElementById('questionModal').classList.remove('hidden');
+      document.getElementById('questionModal').classList.add('flex');
+    }
+
+    function closeQuestionModal() {
+      document.getElementById('questionModal').classList.add('hidden');
+      document.getElementById('questionModal').classList.remove('flex');
+    }
+
+    function handleAnswer(selected) {
+      const q = questions[currentActionKey];
+      const resultBox = document.getElementById('resultBox');
+      const answered = currentPlayer.answeredActions.includes(currentActionKey);
+
+      if (selected === q.answer) {
+        if (!answered) {
+          currentPlayer.xp += Number(q.points);
+          currentPlayer.answeredActions.push(currentActionKey);
+          if (!currentPlayer.badges.includes(q.badge)) currentPlayer.badges.push(q.badge);
+          addFeed(`${currentPlayer.name} completed ${q.title} and earned ${q.points} XP.`);
+        } else {
+          addFeed(`${currentPlayer.name} answered ${q.title} again. No extra XP added.`);
+        }
+        resultBox.className = 'mt-5 rounded-2xl p-4 text-sm bg-green-500/20 border border-green-300 text-green-100';
+        resultBox.textContent = answered ? 'Correct. This mission was already completed before.' : `Correct. ${q.points} XP added. Badge earned: ${q.badge}.`;
+      } else {
+        currentPlayer.lives = Math.max(0, currentPlayer.lives - 1);
+        addFeed(`${currentPlayer.name} missed ${q.title} and lost 1 life.`);
+        resultBox.className = 'mt-5 rounded-2xl p-4 text-sm bg-red-500/20 border border-red-300 text-red-100';
+        resultBox.textContent = `Wrong answer. Correct answer: ${q.answer}. 1 life lost.`;
+      }
+
+      currentPlayer.level = Math.floor(currentPlayer.xp / 100) + 1;
+      resultBox.classList.remove('hidden');
+      savePlayer();
+      updateGameUI();
+    }
+
+    function updateGameUI() {
+      document.getElementById('welcomeText').textContent = `Welcome, ${currentPlayer.name}. Complete mission actions to grow your rank.`;
+      document.getElementById('xpDisplay').textContent = currentPlayer.xp;
+      document.getElementById('levelDisplay').textContent = currentPlayer.level;
+      document.getElementById('livesDisplay').textContent = currentPlayer.lives;
+      document.getElementById('classDisplay').textContent = currentPlayer.className;
+      const progress = currentPlayer.xp % 100;
+      document.getElementById('progressBar').style.width = `${progress}%`;
+      document.getElementById('progressText').textContent = `${progress} / 100 XP to next level`;
+      const badgesContainer = document.getElementById('badgesContainer');
+      badgesContainer.innerHTML = currentPlayer.badges.length
+        ? currentPlayer.badges.map(badge => `<span class="px-4 py-2 rounded-full bg-cyan-500/20 border border-cyan-300 text-cyan-200">${badge}</span>`).join('')
+        : '<span class="px-4 py-2 rounded-full bg-slate-700 text-slate-300">No badges yet</span>';
+    }
+
     function addFeed(message) {
+      const gameFeed = document.getElementById('gameFeed');
       const item = document.createElement('div');
       item.className = 'bg-white/5 rounded-xl px-4 py-3 text-slate-200';
       item.textContent = message;
       gameFeed.prepend(item);
     }
 
-    function levelCheck() {
-      state.level = Math.floor(state.xp / 100) + 1;
+    function renderLeaderboard() {
+      const leaderboard = document.getElementById('leaderboard');
+      const sorted = [...players].sort((a, b) => b.xp - a.xp);
+      leaderboard.innerHTML = sorted.length
+        ? sorted.map((player, index) => `
+          <div class="flex justify-between bg-white/5 rounded-xl px-4 py-4 ${player.name === currentPlayer.name && player.className === currentPlayer.className ? 'border border-cyan-300' : ''}">
+            <span>${index + 1}. ${player.name} (${player.className})</span>
+            <span>${player.xp} XP | Level ${player.level}</span>
+          </div>
+        `).join('')
+        : '<div class="bg-white/5 rounded-xl px-4 py-4 text-slate-300">No players yet.</div>';
     }
 
-    function openQuestion(actionKey) {
-      const q = questions[actionKey];
-      if (!q) return;
+    function addQuestion() {
+      const action = document.getElementById('adminAction').value.trim();
+      const title = document.getElementById('adminTitle').value.trim();
+      const text = document.getElementById('adminQuestion').value.trim();
+      const options = document.getElementById('adminOptions').value.split(',').map(item => item.trim()).filter(Boolean);
+      const answer = document.getElementById('adminAnswer').value.trim();
+      const points = document.getElementById('adminPoints').value.trim();
+      const badge = document.getElementById('adminBadge').value.trim();
 
-      questionTitle.textContent = q.title;
-      questionText.textContent = q.text;
-      resultBox.classList.add('hidden');
-      resultBox.textContent = '';
-      resultBox.className = 'hidden mt-5 rounded-2xl p-4 text-sm';
-
-      questionOptions.innerHTML = q.options.map(option => `
-        <button class="option-btn w-full text-left rounded-2xl px-4 py-4 bg-white/10 hover:bg-white/20 transition">${option}</button>
-      `).join('');
-
-      questionModal.classList.remove('hidden');
-      questionModal.classList.add('flex');
-
-      document.querySelectorAll('.option-btn').forEach(btn => {
-        btn.addEventListener('click', () => handleAnswer(actionKey, btn.textContent));
-      });
-    }
-
-    function handleAnswer(actionKey, selected) {
-      const q = questions[actionKey];
-      const alreadyAnswered = state.answeredActions.has(actionKey);
-
-      if (selected === q.answer) {
-        if (!alreadyAnswered) {
-          state.xp += q.points;
-          state.answeredActions.add(actionKey);
-          if (!state.badges.includes(q.badge)) {
-            state.badges.push(q.badge);
-          }
-          addFeed(`${state.playerName} completed ${q.title} and earned ${q.points} XP.`);
-        } else {
-          addFeed(`${state.playerName} repeated ${q.title}. No extra XP awarded.`);
-        }
-
-        resultBox.className = 'mt-5 rounded-2xl p-4 text-sm bg-green-500/20 border border-green-300 text-green-100';
-        resultBox.textContent = alreadyAnswered ? 'Correct. You already completed this mission before, so no extra XP was added.' : `Correct. You earned ${q.points} XP and unlocked the ${q.badge} badge.`;
-      } else {
-        state.lives = Math.max(0, state.lives - 1);
-        addFeed(`${state.playerName} missed ${q.title} and lost 1 life.`);
-        resultBox.className = 'mt-5 rounded-2xl p-4 text-sm bg-red-500/20 border border-red-300 text-red-100';
-        resultBox.textContent = `Wrong answer. Correct answer: ${q.answer}. You lost 1 life.`;
+      if (!action || !title || !text || options.length < 2 || !answer || !points || !badge) {
+        alert('Complete all admin fields properly.');
+        return;
       }
 
-      resultBox.classList.remove('hidden');
-      levelCheck();
-      updateUI();
+      questions[action] = { title, text, options, answer, points, badge };
+      renderAdminList();
+      renderActions();
+      addFeed(`Admin added a new trigger action: ${formatActionKey(action)}.`);
+
+      document.getElementById('adminAction').value = '';
+      document.getElementById('adminTitle').value = '';
+      document.getElementById('adminQuestion').value = '';
+      document.getElementById('adminOptions').value = '';
+      document.getElementById('adminAnswer').value = '';
+      document.getElementById('adminPoints').value = '';
+      document.getElementById('adminBadge').value = '';
     }
 
-    playerNameInput.addEventListener('input', (e) => {
-      state.playerName = e.target.value.trim() || 'Guest';
-      updateUI();
-    });
-
-    document.querySelectorAll('.action-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (state.lives <= 0) {
-          addFeed('Game over. Refresh to restart the prototype.');
-          return;
-        }
-        openQuestion(btn.dataset.action);
-      });
-    });
-
-    closeModal.addEventListener('click', () => {
-      questionModal.classList.add('hidden');
-      questionModal.classList.remove('flex');
-    });
-
-    questionModal.addEventListener('click', (e) => {
-      if (e.target === questionModal) {
-        questionModal.classList.add('hidden');
-        questionModal.classList.remove('flex');
-      }
-    });
-
-    updateUI();
-  </script>
-</body>
-</html>
+    function renderAdminList() {
+      const adminQuestionList = document.getElementById('adminQuestionList');
+      adminQuestionList.innerHTML = Object.keys(questions).map(key => `
+        <div class="bg-white/
